@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SafeVoice Sentinel — Non-Verbal Voice Distress Detection</title>
+    <meta name="description" content="AI-assisted voice stress, breathing irregularity, silence, and covert code-word detection for discreet emergency alerting without panic buttons." />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="dark-theme">
+    <!-- ================= STEALTH / DECOY OVERLAY ================= -->
+    <div id="stealthDecoy" class="stealth-screen hidden">
+        <div class="calculator-app">
+            <div class="calc-header">
+                <span class="calc-title" id="exitDecoyTrigger" title="Click 3 times or press Esc to return">Standard Calculator</span>
+                <span class="calc-badge">DEG</span>
+            </div>
+            <div class="calc-display" id="calcDisplay">0</div>
+            <div class="calc-grid">
+                <button class="calc-btn fn">C</button>
+                <button class="calc-btn fn">±</button>
+                <button class="calc-btn fn">%</button>
+                <button class="calc-btn op">÷</button>
+                <button class="calc-btn num">7</button>
+                <button class="calc-btn num">8</button>
+                <button class="calc-btn num">9</button>
+                <button class="calc-btn op">×</button>
+                <button class="calc-btn num">4</button>
+                <button class="calc-btn num">5</button>
+                <button class="calc-btn num">6</button>
+                <button class="calc-btn op">-</button>
+                <button class="calc-btn num">1</button>
+                <button class="calc-btn num">2</button>
+                <button class="calc-btn num">3</button>
+                <button class="calc-btn op">+</button>
+                <button class="calc-btn num zero">0</button>
+                <button class="calc-btn num">.</button>
+                <button class="calc-btn op eq">=</button>
+            </div>
+            <div class="calc-footer">
+                <small>Sentinel Protection Active in Background (Covert Mode)</small>
+                <button id="quickExitStealth" class="btn-subtle">Exit Decoy [Esc]</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MAIN APP WRAPPER ================= -->
+    <div class="app">
+        <!-- ================= SIDEBAR ================= -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        <path d="M9 12h6"/>
+                        <path d="M12 9v6"/>
+                    </svg>
+                </div>
+                <div>
+                    <h2>SafeVoice <span class="badge-tag">AI</span></h2>
+                    <p>Distress Pattern Sentinel</p>
+                </div>
+            </div>
+
+            <!-- PRIVACY GUARANTEE PILL -->
+            <div class="privacy-badge-pill" title="All voice DSP and analysis runs locally in your browser memory via Web Audio & Web Speech API. No audio streams are recorded or transmitted without distress trigger.">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                </svg>
+                <span>100% On-Device Privacy</span>
+            </div>
+
+            <nav class="navigation">
+                <a href="#dashboard" class="nav-item active" data-tab="dashboard">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#telemetry" class="nav-item" data-tab="telemetry">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                    <span>Acoustic Telemetry</span>
+                </a>
+                <a href="#call-simulator" class="nav-item" data-tab="call-simulator">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    <span>Call Simulator</span>
+                </a>
+                <a href="#contacts" class="nav-item" data-tab="contacts">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    <span>Trusted Contacts</span>
+                </a>
+                <a href="#codewords" class="nav-item" data-tab="codewords">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-1.5 1.5L12 11l-4-4 2-2 1.5-1.5z"/><path d="M15.5 8.5l3 3L6 24 0 18l12.5-12.5"/></svg>
+                    <span>Covert Code Words</span>
+                </a>
+                <a href="#history" class="nav-item" data-tab="history">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Incident Audit Log</span>
+                </a>
+                <a href="#settings" class="nav-item" data-tab="settings">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Engine Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="system-status" id="sidebarStatus">
+                    <span class="status-dot"></span>
+                    <div>
+                        <strong id="sidebarStatusText">Engine Ready</strong>
+                        <small id="sidebarStatusSub">Web Audio & Speech Ready</small>
+                    </div>
+                </div>
+                <button id="activateStealthBtn" class="stealth-quick-btn" title="Instantly hide SafeVoice with a Decoy Calculator Screen">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>Covert Decoy Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ================= MAIN CONTENT AREA ================= -->
+        <main class="main">
+            <!-- TOP BAR -->
+            <header class="topbar">
+                <div class="topbar-title">
+                    <h1 id="pageHeading">Distress Detection Mission Control</h1>
+                    <p id="pageSubheading">Real-time voice stress, respiratory jitter & covert phrase monitoring</p>
+                </div>
+
+                <div class="topbar-actions">
+                    <!-- Live GPS / Geolocation Pill -->
+                    <div class="telemetry-chip" id="geoChip" title="GPS coordinates captured for discreet dispatch">
+                        <span class="geo-pulse"></span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span id="geoCoords">GPS Active (40.7128° N, 74.0060° W)</span>
+                    </div>
+
+                    <!-- Quick Judge Scenario Preset Selector -->
+                    <div class="demo-preset-dropdown">
+                        <button class="preset-trigger-btn" id="presetDropdownBtn">
+                            <span>⚡ Quick Demo Presets</span>
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                        <div class="preset-menu hidden" id="presetMenu">
+                            <div class="preset-header">SCENARIOS</div>
+                            <button class="preset-option" data-scenario="normal">
+                                <span class="dot normal-dot"></span>
+                                <div><strong>Normal Casual Chat</strong><small>Baseline pitch & cadence (Score &lt;20%)</small></div>
+                            </button>
+                            <button class="preset-option" data-scenario="stress">
+                                <span class="dot warning-dot"></span>
+                                <div><strong>Vocal Tremor & Tension</strong><small>High pitch shift + spectral centroid spike</small></div>
+                            </button>
+                            <button class="preset-option" data-scenario="codeword">
+                                <span class="dot alert-dot"></span>
+                                <div><strong>Natural Phrase Code Word</strong><small>"I have a blue meeting tonight"</small></div>
+                            </button>
+                            <button class="preset-option" data-scenario="silence">
+                                <span class="dot alert-dot"></span>
+                                <div><strong>Hostage Freeze / Silence</strong><small>Open audio line with prolonged choked pause</small></div>
+                            </button>
+                            <button class="preset-option" data-scenario="panic">
+                                <span class="dot critical-dot"></span>
+                                <div><strong>Hyperventilation & Panic</strong><small>Rapid breath noise + pitch surge (Silent Alert)</small></div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Profile / Protected User -->
+                    <div class="profile">
+                        <div class="profile-avatar">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                        </div>
+                        <div class="profile-info">
+                            <strong>SafeVoice Shield</strong>
+                            <small class="shield-active">Protected Node</small>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ================= ALERT DISPATCH TOAST BANNER ================= -->
+            <div id="silentAlertToast" class="alert-banner hidden">
+                <div class="alert-banner-icon">
+                    <span class="alert-beacon"></span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </div>
+                <div class="alert-banner-content">
+                    <div class="alert-banner-title">
+                        <strong id="toastAlertTitle">DISCREET EMERGENCY DISPATCH TRIGGERED</strong>
+                        <span class="badge-critical" id="toastAlertBadge">FUSED SCORE: 88%</span>
+                    </div>
+                    <p id="toastAlertDesc">Silent SMS with live GPS telemetry transmitted to 2 trusted contacts & support channel. Audio call remains uninterrupted.</p>
+                </div>
+                <div class="alert-banner-actions">
+                    <button id="viewDispatchDetailsBtn" class="btn-sm btn-outline-light">View Payload</button>
+                    <button id="dismissToastBtn" class="btn-sm btn-ghost">Dismiss</button>
+                </div>
+            </div>
+
+            <!-- ================= TAB CONTENT WRAPPER ================= -->
+            <div class="content-container">
+
+                <!-- ================= TAB 1: DASHBOARD ================= -->
+                <section id="tab-dashboard" class="tab-pane active">
+
+                    <!-- HERO MONITOR HERO CARD -->
+                    <div class="monitor-card" id="mainMonitorCard">
+                        <div class="monitor-left">
+                            <div class="microphone-wrapper">
+                                <div class="pulse-ring" id="pulseRing"></div>
+                                <div class="microphone" id="micContainer">
+                                    <span id="micIcon">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="monitor-copy">
+                                <div class="card-pretitle">
+                                    <span class="live-dot" id="liveDot"></span>
+                                    <span id="monitorPretitle">REAL-TIME SENTINEL ENGINE</span>
+                                </div>
+                                <h2 id="monitorStatus">Sentinel is Standby</h2>
+                                <p id="monitorDescription">Activate monitoring to continuously analyze voice stress, respiratory patterns, choked silence, and covert code words.</p>
+                                <div class="engine-pills">
+                                    <span class="engine-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg> Web Audio API</span>
+                                    <span class="engine-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Web Speech API</span>
+                                    <span class="engine-tag"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Multi-Signal Fusion</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="monitor-controls">
+                            <button id="monitorBtn" class="monitor-btn primary">
+                                <span class="btn-icon">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                </span>
+                                <span class="btn-text">Start Voice Sentinel</span>
+                            </button>
+                            <button id="calibrateBtn" class="btn-secondary" title="Recalibrate normal speech pitch and RMS energy baseline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                                <span>Recalibrate (5s)</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- MULTI-METRIC KEY STATS ROW -->
+                    <div class="stats-grid">
+                        <div class="stat-card" id="cardSafetyStatus">
+                            <div class="stat-icon icon-shield">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            </div>
+                            <div class="stat-data">
+                                <span>Threat Assessment</span>
+                                <strong id="safetyStatus">Normal</strong>
+                                <small id="safetyStatusDesc">No distress detected</small>
+                            </div>
+                            <div class="stat-pill normal" id="safetyPill">SECURE</div>
+                        </div>
+
+                        <div class="stat-card" id="cardDistressScore">
+                            <div class="stat-icon icon-meter">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 14h-2v-6h2zm0-8h-2V6h2z"/></svg>
+                            </div>
+                            <div class="stat-data">
+                                <span>Multi-Signal Fusion Score</span>
+                                <strong id="fusedScoreValue">0%</strong>
+                                <small id="fusedThresholdDesc">Trigger threshold: 55%</small>
+                            </div>
+                            <div class="stat-mini-gauge">
+                                <div class="gauge-bar" id="gaugeBar" style="width: 5%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="stat-card" id="cardContacts">
+                            <div class="stat-icon icon-contacts">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            </div>
+                            <div class="stat-data">
+                                <span>Emergency Dispatch</span>
+                                <strong id="contactCount">3</strong>
+                                <small>Active silent dispatch</small>
+                            </div>
+                            <button class="stat-action-link" id="linkToContacts">Manage</button>
+                        </div>
+
+                        <div class="stat-card" id="cardAlerts">
+                            <div class="stat-icon icon-bell">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                            </div>
+                            <div class="stat-data">
+                                <span>Alert Incidents</span>
+                                <strong id="alertCount">0</strong>
+                                <small id="lastAlertTimeText">No incidents this session</small>
+                            </div>
+                            <div class="stat-badge-zero" id="alertBadge">0 LOGGED</div>
+                        </div>
+                    </div>
+
+                    <!-- LIVE AUDIO VISUALIZER & MULTI-FEATURE GAUGES -->
+                    <div class="dashboard-main-grid">
+                        <!-- LEFT: REAL-TIME OSCILLOSCOPE & SPECTRUM CANVAS -->
+                        <div class="panel-card visualizer-panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Real-Time Acoustic Visualizer</h3>
+                                    <p>Live Web Audio API Analyser (FFT 2048 / 44.1kHz)</p>
+                                </div>
+                                <div class="viz-controls">
+                                    <button class="viz-btn active" id="btnVizWave">Waveform</button>
+                                    <button class="viz-btn" id="btnVizFreq">Frequency Spectrum</button>
+                                    <button class="viz-btn" id="btnVizBoth">Dual View</button>
+                                </div>
+                            </div>
+
+                            <div class="canvas-wrapper">
+                                <canvas id="audioCanvas" width="700" height="220"></canvas>
+                                <div class="canvas-overlay-stats">
+                                    <span class="overlay-stat">RMS: <b id="overlayRms">0.000</b></span>
+                                    <span class="overlay-stat">Pitch (F0): <b id="overlayPitch">-- Hz</b></span>
+                                    <span class="overlay-stat">Spectral Centroid: <b id="overlayCentroid">-- Hz</b></span>
+                                    <span class="overlay-stat">VAD: <b id="overlayVad">Silent</b></span>
+                                </div>
+                            </div>
+
+                            <!-- 4 REAL-TIME INDICATOR PROGRESS BARS -->
+                            <div class="indicator-progress-grid">
+                                <div class="indicator-item">
+                                    <div class="ind-head">
+                                        <span class="ind-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg> Vocal Tension ($F_0$ Shift)</span>
+                                        <strong id="stressValue">Low (0%)</strong>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div id="stressProgress" class="progress-fill fill-blue" style="width: 5%"></div>
+                                    </div>
+                                    <small id="stressDetail">Baseline: 165Hz | Delta: +0Hz</small>
+                                </div>
+
+                                <div class="indicator-item">
+                                    <div class="ind-head">
+                                        <span class="ind-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg> Respiratory & Pause Jitter</span>
+                                        <strong id="breathingValue">Steady (0%)</strong>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div id="breathingProgress" class="progress-fill fill-cyan" style="width: 8%"></div>
+                                    </div>
+                                    <small id="breathingDetail">Pause Variance: Normal Cadence</small>
+                                </div>
+
+                                <div class="indicator-item">
+                                    <div class="ind-head">
+                                        <span class="ind-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg> Prolonged Choked Silence</span>
+                                        <strong id="silenceValue">0.0s (Normal)</strong>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div id="silenceProgress" class="progress-fill fill-amber" style="width: 0%"></div>
+                                    </div>
+                                    <small id="silenceDetail">Max threshold: 3.5s uninterrupted</small>
+                                </div>
+
+                                <div class="indicator-item">
+                                    <div class="ind-head">
+                                        <span class="ind-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-1.5 1.5L12 11l-4-4 2-2 1.5-1.5z"/><path d="M15.5 8.5l3 3L6 24 0 18l12.5-12.5"/></svg> Covert Code Word Spotter</span>
+                                        <strong id="codeValue">Listening...</strong>
+                                    </div>
+                                    <div class="progress-track">
+                                        <div id="codeProgress" class="progress-fill fill-purple" style="width: 0%"></div>
+                                    </div>
+                                    <small id="codeDetail">Web Speech API stream running</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- RIGHT: LIVE TRANSCRIPT & FUSION RADAR -->
+                        <div class="panel-card speech-panel">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Live Conversation Stream</h3>
+                                    <p>Web Speech API Continuous Transcription</p>
+                                </div>
+                                <span class="badge-status-pill" id="speechEngineBadge">SPEECH READY</span>
+                            </div>
+
+                            <div class="transcript-feed" id="transcriptFeed">
+                                <div class="transcript-entry system-msg">
+                                    <span class="time-stamp">System</span>
+                                    <p>Conversation audio is transcribed locally to detect configured covert words in natural flow. Start monitoring to speak.</p>
+                                </div>
+                            </div>
+
+                            <div class="codeword-detection-box">
+                                <div class="detection-label">Active Monitored Triggers:</div>
+                                <div class="trigger-chips" id="activeTriggersContainer">
+                                    <span class="trigger-chip" data-word="blue">"blue"</span>
+                                    <span class="trigger-chip" data-word="meeting">"meeting"</span>
+                                    <span class="trigger-chip" data-word="purple">"purple"</span>
+                                    <span class="trigger-chip" data-word="package">"package"</span>
+                                    <span class="trigger-chip cancel-chip" data-word="safe sunshine">"safe sunshine" (Cancel)</span>
+                                </div>
+                            </div>
+
+                            <!-- FUSED THREAT SUMMARY -->
+                            <div class="fusion-score-card" id="fusionSummaryCard">
+                                <div class="fusion-header">
+                                    <span>Calculated Distress Threat:</span>
+                                    <strong id="fusionScoreBig">0%</strong>
+                                </div>
+                                <div class="fusion-formula-preview">
+                                    Score = 0.35 × VocalStress + 0.25 × BreathJitter + 0.20 × Silence + 1.0 × CodeWord
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RECENT INCIDENTS SNIPPET & CONTACT DISPATCH PREVIEW -->
+                    <div class="bottom-preview-grid">
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Emergency Dispatch Preview</h3>
+                                    <p>What trusted contacts receive if distress is triggered</p>
+                                </div>
+                                <button class="btn-xs btn-outline" id="testDispatchBtn">⚡ Test Mock Dispatch</button>
+                            </div>
+                            <div class="dispatch-mock-preview">
+                                <div class="sms-bubble">
+                                    <div class="sms-sender">🚨 SafeVoice Silent Emergency Alert</div>
+                                    <div class="sms-body">
+                                        <strong>EMERGENCY: User distress detected during active voice call.</strong>
+                                        <div class="sms-meta">
+                                            <span>• Threat Confidence: <b id="mockConfidence">84%</b></span>
+                                            <span>• Trigger: <b id="mockTriggerReason">Vocal Tension + Choked Silence</b></span>
+                                            <span>• Location: <b id="mockLocation">40.7128° N, 74.0060° W (High Accuracy)</b></span>
+                                            <span>• Time: <b id="mockTime">Just now</b></span>
+                                        </div>
+                                        <div class="sms-map-link">📍 <a href="https://maps.google.com/?q=40.7128,-74.0060" target="_blank" rel="noopener">Open Live GPS Tracking</a></div>
+                                        <div class="sms-note">Audio call remains active and covert. Stand by or dispatch local support.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <div class="panel-header">
+                                <div>
+                                    <h3>Quick Call Simulator</h3>
+                                    <p>Test the problem statement's core phone-call scenario</p>
+                                </div>
+                                <button class="btn-xs btn-primary" id="openCallSimBtn">Open Full Simulator</button>
+                            </div>
+                            <div class="quick-call-preview">
+                                <div class="sim-caller-card">
+                                    <div class="sim-avatar">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                    </div>
+                                    <div class="sim-caller-info">
+                                        <strong>"Boss / Unknown Caller"</strong>
+                                        <small id="quickSimState">Call Idle · Ready for testing</small>
+                                    </div>
+                                    <button class="call-btn-circle green" id="quickStartCallBtn" title="Start Simulated Phone Call">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                    </button>
+                                </div>
+                                <p class="sim-call-explainer">The problem statement highlights: <em>"detects distress through voice stress patterns, breathing changes, or specific code-word phrases spoken naturally in conversation during a phone call"</em>. Launch the simulator to test!</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- ================= TAB 2: ACOUSTIC TELEMETRY ================= -->
+                <section id="tab-telemetry" class="tab-pane">
+                    <div class="section-heading">
+                        <div>
+                            <h2>In-Depth Acoustic & Signal Processing Telemetry</h2>
+                            <p>Detailed DSP diagnostic metrics extracted locally via Web Audio API</p>
+                        </div>
+                        <span class="badge-tag">60 FPS DSP PIPELINE</span>
+                    </div>
+
+                    <div class="telemetry-deep-grid">
+                        <div class="panel-card">
+                            <h3>Vocal Cord Stress & Fundamental Frequency ($F_0$)</h3>
+                            <p class="card-sub">Autocorrelation with parabolic peak interpolation</p>
+                            <div class="metric-big-row">
+                                <div class="metric-box">
+                                    <span>Current Pitch</span>
+                                    <strong id="telemetryCurrentPitch">-- Hz</strong>
+                                </div>
+                                <div class="metric-box">
+                                    <span>Calibrated Baseline</span>
+                                    <strong id="telemetryBaselinePitch">165 Hz</strong>
+                                </div>
+                                <div class="metric-box">
+                                    <span>Frequency Deviation</span>
+                                    <strong id="telemetryPitchDev">0%</strong>
+                                </div>
+                            </div>
+                            <div class="telemetry-bar-label">Vocal Tension Shift (Tense vocal fold oscillation)</div>
+                            <div class="progress-track lg">
+                                <div id="telemetryPitchBar" class="progress-fill fill-blue" style="width: 10%;"></div>
+                            </div>
+                            <div class="dsp-explainer">
+                                <strong>Scientific Principle:</strong> Under acute fear or psychological stress, subglottal pressure rises and vocal folds tighten, raising $F_0$ by 15%–45% and producing pitch jitter.
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>High-Frequency Spectral Energy & Spectral Centroid</h3>
+                            <p class="card-sub">Weighted frequency center of mass from 2048 FFT bins</p>
+                            <div class="metric-big-row">
+                                <div class="metric-box">
+                                    <span>Spectral Centroid</span>
+                                    <strong id="telemetryCentroid">-- Hz</strong>
+                                </div>
+                                <div class="metric-box">
+                                    <span>HF Energy Ratio</span>
+                                    <strong id="telemetryHfRatio">0.12</strong>
+                                </div>
+                                <div class="metric-box">
+                                    <span>RMS Amplitude</span>
+                                    <strong id="telemetryRms">0.000</strong>
+                                </div>
+                            </div>
+                            <div class="telemetry-bar-label">Spectral Brightness Surge (Voice Hardening)</div>
+                            <div class="progress-track lg">
+                                <div id="telemetryCentroidBar" class="progress-fill fill-cyan" style="width: 15%;"></div>
+                            </div>
+                            <div class="dsp-explainer">
+                                <strong>Scientific Principle:</strong> Vocal tremor shifts harmonic energy towards higher formants (&gt;1500 Hz), measurable via real-time spectral centroid analysis.
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>Cadence, Breathing & Pause Jitter Analysis</h3>
+                            <p class="card-sub">Inter-utterance pause duration variance ($\sigma^2$) tracking</p>
+                            <div class="metric-big-row">
+                                <div class="metric-box">
+                                    <span>Pause Variance</span>
+                                    <strong id="telemetryPauseVar">0.0s</strong>
+                                </div>
+                                <div class="metric-box">
+                                    <span>Speech-to-Pause</span>
+                                    <strong id="telemetrySpeechRatio">82%</strong>
+                                </div>
+                                <div class="metric-box">
+                                    <span>Respiratory Rate</span>
+                                    <strong id="telemetryRespRate">Normal</strong>
+                                </div>
+                            </div>
+                            <div class="telemetry-bar-label">Breathing Irregularity / Hyperventilation Score</div>
+                            <div class="progress-track lg">
+                                <div id="telemetryBreathingBar" class="progress-fill fill-amber" style="width: 5%;"></div>
+                            </div>
+                            <div class="dsp-explainer">
+                                <strong>Scientific Principle:</strong> Panic causes shallow rapid respiratory intervals or sudden gasping, drastically inflating the standard deviation of speech pauses.
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>Voice Activity Detection & Silence Freeze</h3>
+                            <p class="card-sub">Energy thresholding combined with duration timer</p>
+                            <div class="metric-big-row">
+                                <div class="metric-box">
+                                    <span>VAD State</span>
+                                    <strong id="telemetryVadState">Idle</strong>
+                                </div>
+                                <div class="metric-box">
+                                    <span>Current Pause</span>
+                                    <strong id="telemetrySilenceDuration">0.0s</strong>
+                                </div>
+                                <div class="metric-box">
+                                    <span>Silence Threat</span>
+                                    <strong id="telemetrySilenceThreat">0%</strong>
+                                </div>
+                            </div>
+                            <div class="telemetry-bar-label">Choked Silence Risk Level</div>
+                            <div class="progress-track lg">
+                                <div id="telemetrySilenceBar" class="progress-fill fill-purple" style="width: 0%;"></div>
+                            </div>
+                            <div class="dsp-explainer">
+                                <strong>Scientific Principle:</strong> An open call that abruptly falls into sustained abnormal silence (&gt;3.5s) while someone is cornered represents a primary non-verbal distress signal.
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= TAB 3: CALL SIMULATOR ================= -->
+                <section id="tab-call-simulator" class="tab-pane">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Simulated Phone Call Cockpit</h2>
+                            <p>Test the problem statement's exact live conversation distress scenario</p>
+                        </div>
+                        <span class="badge-tag"></span>
+                    </div>
+
+                    <div class="call-simulator-container">
+                        <div class="phone-frame">
+                            <div class="phone-speaker"></div>
+                            <div class="phone-screen">
+                                <div class="phone-status-bar">
+                                    <span>5G</span>
+                                    <span>SafeVoice Active 🛡️</span>
+                                    <span>100%</span>
+                                </div>
+
+                                <div class="caller-stage">
+                                    <div class="caller-avatar-lg" id="phoneAvatar">
+                                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                    </div>
+                                    <h3 id="phoneCallerName">Office / Dispatch Line</h3>
+                                    <p id="phoneCallStatus">Call In Progress</p>
+                                    <div class="call-stopwatch" id="phoneTimer">00:00</div>
+                                </div>
+
+                                <!-- HUD OVERLAY INSIDE PHONE -->
+                                <div class="phone-hud">
+                                    <div class="hud-item">
+                                        <span>Covert Sentinel</span>
+                                        <b class="text-green" id="phoneHudSentinel">ACTIVE</b>
+                                    </div>
+                                    <div class="hud-item">
+                                        <span>Distress Level</span>
+                                        <b id="phoneHudScore">0%</b>
+                                    </div>
+                                </div>
+
+                                <div class="phone-live-subtitles">
+                                    <span class="sub-label">Natural Speech Stream:</span>
+                                    <div class="sub-text" id="phoneLiveSub">Speak naturally: "Everything is fine, just preparing for the blue meeting..."</div>
+                                </div>
+
+                                <div class="phone-keypad-actions">
+                                    <button class="call-action-btn" id="phoneMuteBtn" title="Mute Mic">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                                        <span>Mute</span>
+                                    </button>
+                                    <button class="call-action-btn end-call" id="phoneEndCallBtn" title="End Call">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91"/></svg>
+                                        <span>End</span>
+                                    </button>
+                                    <button class="call-action-btn" id="phoneSpeakerBtn" title="Speakerphone">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                                        <span>Speaker</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                         <div class="simulator-instructions-panel">
+                            <div class="panel-card">
+                                <h3>How to Set-up Calling During Emergency</h3>
+                                <p class="sim-guide-text">
+                                    In a real emergency (coercion, hostage, harassment), pressing a panic button will alert the attacker. SafeVoice operates <strong>completely hands-free</strong> in the background of any voice call:
+                                </p>
+                                <div class="step-guide">
+                                    <div class="step-card">
+                                        <span class="step-num">1</span>
+                                        <div>
+                                            <strong>Click on </strong>
+                                            <p>Have an ordinary conversation. SafeVoice tracks baseline pitch, vocal tremor, respiratory gaps, and words.</p>
+                                        </div>
+                                    </div>
+                                    <div class="step-card">
+                                        <span class="step-num">2</span>
+                                        <div>
+                                            <strong>Simulate distress or speak a covert code-word</strong>
+                                            <p>Try saying: <em>"I will be attending the <b>blue meeting</b> this evening"</em> or intentionally gasp / sound stressed or freeze silently.</p>
+                                        </div>
+                                    </div>
+                                    <div class="step-card">
+                                        <span class="step-num">3</span>
+                                        <div>
+                                            <strong>Watch the Multi-Signal Fusion Engine</strong>
+                                            <p>Multiple combined indicators trigger a silent alert. No alarm sounds on the phone; instead, emergency contacts receive silent dispatch with live GPS!</p>
+                                        </div>
+                                    </div>
+                                </div> 
+
+                                <div class="sim-test-buttons">
+                                    <h4>Simulate Caller Voice Audio</h4>
+                                    <div class="sim-btn-row">
+                                        <button class="btn-scenario-sim" data-sim="casual">"Casual Conversation"</button>
+                                        <button class="btn-scenario-sim" data-sim="stressed">"Frightened / Pitch Spike"</button>
+                                        <button class="btn-scenario-sim" data-sim="codeword">"Say Code Word"</button>
+                                        <button class="btn-scenario-sim" data-sim="breath">"Gasping / Breath Jitter"</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= TAB 4: TRUSTED CONTACTS ================= -->
+                <section id="tab-contacts" class="tab-pane">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Trusted Emergency Contacts</h2>
+                            <p>Pre-authorized recipients configured to receive silent emergency dispatch</p>
+                        </div>
+                        <button id="addContactBtn" class="btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            <span>Add Trusted Contact</span>
+                        </button>
+                    </div>
+
+                    <div id="contactsList" class="contacts-grid">
+                        <!-- Populated by JavaScript from localStorage / defaults -->
+                    </div>
+                </section>
+
+                <!-- ================= TAB 5: CODE WORDS ================= -->
+                <section id="tab-codewords" class="tab-pane">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Covert Emergency Code Words & Safe Phrases</h2>
+                            <p>Naturally spoken trigger words that silently signal distress or safe-cancellation</p>
+                        </div>
+                        <button id="addCodeBtn" class="btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                            <span>Add New Code Phrase</span>
+                        </button>
+                    </div>
+
+                    <div class="codewords-wrapper">
+                        <div class="codewords-grid" id="codewordsList">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <div class="safe-phrase-card">
+                            <div class="safe-phrase-icon">🛡️</div>
+                            <div>
+                                <strong>Safety Cancellation Phrase (False Alarm Stand-down)</strong>
+                                <p>If an alert was triggered accidentally, speaking your safe cancellation phrase stands down all pending notifications and resets the sentinel without calling emergency services.</p>
+                                <div class="safe-pill-box">
+                                    Current Safe Phrase: <span class="safe-highlight" id="currentSafePhrase">"safe sunshine"</span>
+                                    <button class="btn-xs btn-outline" id="editSafePhraseBtn">Change Phrase</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= TAB 6: INCIDENT AUDIT LOG ================= -->
+                <section id="tab-history" class="tab-pane">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Incident & Distress History Audit</h2>
+                            <p>Immutable local record of all detected distress conditions and alerts</p>
+                        </div>
+                        <div class="history-actions">
+                            <button class="btn-secondary btn-sm" id="exportHistoryBtn">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                <span>Export Audit Report</span>
+                            </button>
+                            <button class="btn-secondary btn-sm" id="clearHistoryBtn">Clear Log</button>
+                        </div>
+                    </div>
+
+                    <div class="history-card" id="historyCard">
+                        <div id="historyTableContainer" class="history-table-wrapper">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ================= TAB 7: SETTINGS ================= -->
+                <section id="tab-settings" class="tab-pane">
+                    <div class="section-heading">
+                        <div>
+                            <h2>Engine Configuration & Privacy Controls</h2>
+                            <p>Tune sensitivity, indicator weights, and privacy guarantees</p>
+                        </div>
+                        <button class="btn-secondary btn-sm" id="resetDefaultsBtn">Reset to Recommended</button>
+                    </div>
+
+                    <div class="settings-grid">
+                        <div class="panel-card">
+                            <h3>Detection Sensitivity & Threshold</h3>
+                            <p class="card-sub">Control how readily the multi-signal engine flags an emergency</p>
+
+                            <div class="slider-setting-group">
+                                <div class="slider-header">
+                                    <span>Distress Trigger Threshold</span>
+                                    <strong id="thresholdDisplay">55% (Balanced)</strong>
+                                </div>
+                                <input type="range" min="30" max="85" value="55" class="custom-slider" id="sensitivitySlider">
+                                <div class="slider-ticks">
+                                    <span>High Sensitivity (30%)</span>
+                                    <span>Balanced (55%)</span>
+                                    <span>Strict / Low False Alarms (85%)</span>
+                                </div>
+                            </div>
+
+                            <div class="slider-setting-group">
+                                <div class="slider-header">
+                                    <span>Silence Freeze Timeout</span>
+                                    <strong id="silenceTimeoutDisplay">3.5 seconds</strong>
+                                </div>
+                                <input type="range" min="20" max="60" value="35" class="custom-slider" id="silenceTimeoutSlider">
+                                <div class="slider-ticks">
+                                    <span>Fast (2.0s)</span>
+                                    <span>Standard (3.5s)</span>
+                                    <span>Relaxed (6.0s)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>Multi-Signal Weights</h3>
+                            <p class="card-sub">Fine-tune indicator importance in the fused distress score</p>
+
+                            <div class="weight-control-row">
+                                <label>Vocal Stress (Pitch + Spectral Centroid)</label>
+                                <span id="weightStressVal">35%</span>
+                            </div>
+                            <input type="range" min="10" max="60" value="35" class="custom-slider" id="weightStressSlider">
+
+                            <div class="weight-control-row">
+                                <label>Respiratory Jitter & Pause Irregularity</label>
+                                <span id="weightBreathVal">25%</span>
+                            </div>
+                            <input type="range" min="10" max="50" value="25" class="custom-slider" id="weightBreathSlider">
+
+                            <div class="weight-control-row">
+                                <label>Prolonged Silence Freeze</label>
+                                <span id="weightSilenceVal">20%</span>
+                            </div>
+                            <input type="range" min="10" max="50" value="20" class="custom-slider" id="weightSilenceSlider">
+
+                            <div class="weight-control-row">
+                                <label>Covert Code Word Spoken</label>
+                                <span id="weightCodeVal">100%</span>
+                            </div>
+                            <input type="range" min="50" max="100" value="100" class="custom-slider" id="weightCodeSlider">
+                        </div>
+
+                        <div class="panel-card settings-toggles-card">
+                            <h3>Silent Alert & Dispatch Preferences</h3>
+                            <div class="setting-toggle-row">
+                                <div>
+                                    <strong>Automatic Silent SMS Dispatch</strong>
+                                    <small>Send instant telemetry and GPS coordinates upon distress trigger</small>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="alertToggle" checked />
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-toggle-row">
+                                <div>
+                                    <strong>Real-time Code Word Listening</strong>
+                                    <small>Enable Web Speech API continuous phrase recognition</small>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="codeWordToggle" checked />
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-toggle-row">
+                                <div>
+                                    <strong>Haptic Discreet Feedback</strong>
+                                    <small>Provide subtle 50ms vibration confirming alert dispatch (mobile)</small>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="hapticToggle" checked />
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="setting-toggle-row">
+                                <div>
+                                    <strong>Covert Decoy Hotkey [Esc]</strong>
+                                    <small>Instantly bring up the innocuous calculator decoy when pressed</small>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" id="decoyHotkeyToggle" checked />
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="panel-card privacy-compliance-card">
+                            <div class="compliance-header">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                <div>
+                                    <h3>Privacy & Compliance Architecture (PSWB 03)</h3>
+                                    <p>Strict local processing guarantee</p>
+                                </div>
+                            </div>
+                            <ul class="compliance-list">
+                                <li><strong>Zero External Audio Uploads:</strong> Audio signals are processed within browser RAM via <code>AudioContext</code>. Raw PCM frames are never transmitted.</li>
+                                <li><strong>Local Speech Transcription:</strong> Continuous word-spotting operates via standard browser Web Speech API.</li>
+                                <li><strong>Cryptographic Local Storage:</strong> Contacts, code words, and incident logs are stored entirely in your browser's private storage.</li>
+                                <li><strong>Differential Distress Scoring:</strong> Combines 4 acoustic and phonetic vectors to ensure false alarm resistance without biometric fingerprinting.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- ADD CONTACT MODAL -->
+    <div id="contactModal" class="modal hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Add Trusted Contact</h3>
+                <button class="modal-close-btn" id="closeContactModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input id="contactName" type="text" placeholder="e.g. Sarah Jenkins" required />
+                </div>
+                <div class="form-group">
+                    <label>Relationship / Role</label>
+                    <input id="contactRole" type="text" placeholder="e.g. Sister / Emergency Support" required />
+                </div>
+                <div class="form-group">
+                    <label>Mobile Number (for SMS & WhatsApp)</label>
+                    <input id="contactPhone" type="tel" placeholder="+1 (555) 349-2091" required />
+                </div>
+                <div class="form-group">
+                    <label>Alert Channels</label>
+                    <div class="checkbox-row">
+                        <label><input type="checkbox" id="chanSms" checked> Silent SMS</label>
+                        <label><input type="checkbox" id="chanWhatsapp" checked> WhatsApp</label>
+                        <label><input type="checkbox" id="chanPolice"> Emergency Services (911)</label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelContact" class="btn-secondary">Cancel</button>
+                <button id="saveContact" class="btn-primary">Save Contact</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD CODE WORD MODAL -->
+    <div id="codewordModal" class="modal hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Add Covert Code Phrase</h3>
+                <button class="modal-close-btn" id="closeCodewordModal">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Code Word or Phrase</label>
+                    <input id="codeWordInput" type="text" placeholder="e.g. blue meeting, purple weather" required />
+                    <small>Speak this naturally during a phone call to immediately flag distress.</small>
+                </div>
+                <div class="form-group">
+                    <label>Covert Label / Disguise Context</label>
+                    <input id="codeLabelInput" type="text" placeholder="e.g. Code for Urgent Police Dispatch" required />
+                </div>
+                <div class="form-group">
+                    <label>Urgency Level</label>
+                    <select id="codeUrgencySelect" class="form-select">
+                        <option value="CRITICAL">Critical (Immediate Dispatch + High Priority)</option>
+                        <option value="HIGH" selected>High (Silent Alert to Trusted Contacts)</option>
+                        <option value="ELEVATED">Elevated (Boosts Distress Score by 50%)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelCodeword" class="btn-secondary">Cancel</button>
+                <button id="saveCodeword" class="btn-primary">Add Code Phrase</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- INCIDENT DETAIL MODAL -->
+    <div id="incidentModal" class="modal hidden">
+        <div class="modal-box modal-lg">
+            <div class="modal-header">
+                <h3>Incident Telemetry Snapshot</h3>
+                <button class="modal-close-btn" id="closeIncidentModal">×</button>
+            </div>
+            <div class="modal-body" id="incidentModalBody">
+                <!-- Dynamically populated -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="closeIncidentBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
